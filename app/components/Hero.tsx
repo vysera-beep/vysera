@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { trackWaitlistSignup } from '../lib/analytics'
 
 interface HeroProps {
   onWaitlistClick: () => void
@@ -31,6 +32,7 @@ export default function Hero({ onWaitlistClick }: HeroProps) {
       })
       if (res.ok) {
         setSubmitted(true)
+        trackWaitlistSignup('hero')
       } else {
         setError('Something went wrong. Try again.')
       }

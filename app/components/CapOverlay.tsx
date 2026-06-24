@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import type { Cap } from '../data/caps'
+import { trackViewCap, trackWaitlistSignup } from '../lib/analytics'
 
 interface CapOverlayProps {
   cap: Cap | null
@@ -35,12 +36,13 @@ export default function CapOverlay({ cap, onClose }: CapOverlayProps) {
     return () => window.removeEventListener('keydown', handleKey)
   }, [onClose])
 
-  // Reset form on new cap
+  // Reset form + fire ViewCap on new cap
   useEffect(() => {
     setEmail('')
     setSubmitted(false)
     setError('')
-  }, [cap?.slug])
+    if (cap) trackViewCap(cap.name, cap.slug)
+  }, [cap?.slug, cap])
 
   const handleNotify = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -58,6 +60,7 @@ export default function CapOverlay({ cap, onClose }: CapOverlayProps) {
       })
       if (res.ok) {
         setSubmitted(true)
+        trackWaitlistSignup('cap-overlay')
       } else {
         setError('Something went wrong. Try again.')
       }

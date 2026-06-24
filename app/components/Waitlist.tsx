@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react'
 import { motion, useInView, AnimatePresence } from 'framer-motion'
+import { trackWaitlistSignup } from '../lib/analytics'
 
 export default function Waitlist() {
   const ref = useRef<HTMLElement>(null)
@@ -50,6 +51,7 @@ export default function Waitlist() {
       const data = await res.json()
       if (res.ok) {
         setSubmitted(true)
+        trackWaitlistSignup('waitlist')
       } else {
         setServerError(data.error ?? 'Something went wrong. Try again.')
       }
