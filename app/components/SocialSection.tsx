@@ -33,6 +33,7 @@ function SocialVideoCard({ src, index }: { src: string; index: number }) {
       <video
         ref={videoRef}
         src={src}
+        autoPlay
         muted
         loop
         playsInline

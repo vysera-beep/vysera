@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useCallback } from 'react'
+import { useRef, useCallback, useEffect } from 'react'
 import { motion, useInView } from 'framer-motion'
 import type { Cap } from '../data/caps'
 
@@ -25,13 +25,13 @@ function CapCard({ cap, index, onOpen }: CapCardProps) {
   }, [])
 
   // Play when in view, pause when not
-  useRef(() => {
+  useEffect(() => {
     if (inView) {
       videoRef.current?.play().catch(() => {})
     } else {
       videoRef.current?.pause()
     }
-  })
+  }, [inView])
 
   return (
     <motion.div

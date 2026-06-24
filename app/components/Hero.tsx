@@ -47,14 +47,16 @@ export default function Hero({ onWaitlistClick }: HeroProps) {
       <video
         ref={videoRef}
         className="video-fill"
-        src="/videos/cinematic.mov"
         autoPlay
         muted
         loop
         playsInline
         preload="auto"
         aria-hidden="true"
-      />
+      >
+        <source src="/videos/cinematic-mobile.mp4" media="(max-width: 768px)" type="video/mp4" />
+        <source src="/videos/cinematic.mp4" type="video/mp4" />
+      </video>
 
       {/* Subtle gradient — bottom edge only, keeps video dominant */}
       <div
